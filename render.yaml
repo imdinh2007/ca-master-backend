@@ -1,6 +1,6 @@
 # Render Free Web Service Blueprint ($0, no credit card)
-# Connects to Firebase Auth + Cloud Firestore (Spark free plan) and serves
-# the 24 listening MP3s from Hugging Face Datasets CDN via MEDIA_MODE=url_prefix.
+# Connects to Firebase Auth + Cloud Firestore (Spark free plan), uses Gemini 4 Hydrogen,
+# and serves the 24 listening MP3s from Hugging Face Datasets CDN via MEDIA_MODE=url_prefix.
 services:
   - type: web
     name: ca-master-api
@@ -26,11 +26,11 @@ services:
         value: https://huggingface.co/datasets/dinhnehihi/ca-master-media/resolve/main
       - key: CORS_ORIGINS
         value: https://ca-master-atelier.web.app,https://ca-master-atelier.firebaseapp.com
-      - key: FIREBASE_SERVICE_ACCOUNT_JSON
-        sync: false
       - key: AI_PROVIDER
-        value: opencode
-      - key: AI_API_KEY
+        value: gemini
+      - key: GEMINI_MODEL
+        value: gemini-4-hydrogen
+      - key: FIREBASE_SERVICE_ACCOUNT_JSON
         sync: false
       - key: GEMINI_API_KEY
         sync: false
