@@ -1,0 +1,38 @@
+# Strictly exclude raw corpus archives, PDFs, local media, and dev artifacts
+*.zip
+*.rar
+*.7z
+*.pdf
+*.docx
+*.doc
+*.mp3
+*.wav
+
+# Local environments & caches
+.git
+.gitignore
+.venv*
+backend/.venv
+__pycache__
+*.pyc
+.pytest_cache
+.DS_Store
+
+# Frontend & ETL excluded from backend image
+frontend/
+etl/
+analysis_chunks/
+corpus_inventory.json
+CORPUS_ANALYSIS_REPORT.md
+HANDOFF_FOR_ANTIGRAVITY.md
+etl_tier*.md
+data/local_state.json
+media/
+scripts/
+
+# Secrets & local env
+.env
+.env.*
+!.env.example
+*.json
+!backend/**/*.json
